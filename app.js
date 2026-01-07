@@ -1,5 +1,6 @@
 import express from "express";
-import posts from "./posts.js";
+/* import posts from "./posts.js"; */
+import fs from "fs";
 
 const app = express();
 const port = 3000;
@@ -11,6 +12,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/bacheca", (req, res) => {
+  const posts = JSON.parse(fs.readFileSync("./posts.json"));
   const result = {
     count: posts.length,
     posts: posts,
